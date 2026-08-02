@@ -11,4 +11,6 @@ data class AuthResponse(
     val usercode: String
 )
 
-typealias LoginRequest = RegisterRequest
+data class DeleteUserResponse(
+    val message: String
+)
