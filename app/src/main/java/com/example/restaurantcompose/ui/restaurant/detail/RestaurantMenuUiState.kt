@@ -1,4 +1,4 @@
-package com.example.restaurantcompose.ui.auth.restaurant.detail
+package com.example.restaurantcompose.ui.restaurant.detail
 
 import com.example.restaurantcompose.data.repository.MenuItem
 import com.example.restaurantcompose.data.repository.PriceSort

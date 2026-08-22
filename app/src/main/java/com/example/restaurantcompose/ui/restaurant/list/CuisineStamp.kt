@@ -1,4 +1,4 @@
-package com.example.restaurantcompose.ui.auth.restaurant.list
+package com.example.restaurantcompose.ui.restaurant.list
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -20,6 +20,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
@@ -42,7 +43,7 @@ private fun iconForCuisine(type: String): ImageVector {
     }
 }
 
-private fun colorForCuisine(type: String): androidx.compose.ui.graphics.Color {
+private fun colorForCuisine(type: String): Color {
     val index = type.hashCode().let { if (it < 0) -it else it } % stampColors.size
     return stampColors[index]
 }

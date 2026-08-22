@@ -1,6 +1,7 @@
 package com.example.restaurantcompose.di
 
 import com.example.restaurantcompose.data.remote.api.AuthApiService
+import com.example.restaurantcompose.data.remote.api.OrderApiService
 import com.example.restaurantcompose.data.remote.api.RestaurantApiService
 import dagger.Module
 import dagger.Provides
@@ -50,4 +51,8 @@ object NetworkModule {
     fun provideRestaurantApiService(retrofit: Retrofit): RestaurantApiService {
         return retrofit.create(RestaurantApiService::class.java)
     }
+
+    @Provides
+    @Singleton
+    fun provideOrderApiService(retrofit: Retrofit): OrderApiService = retrofit.create(OrderApiService::class.java)
 }

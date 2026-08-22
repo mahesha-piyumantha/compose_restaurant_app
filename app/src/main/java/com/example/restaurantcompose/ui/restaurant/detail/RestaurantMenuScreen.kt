@@ -1,5 +1,6 @@
-package com.example.restaurantcompose.ui.auth.restaurant.detail
+package com.example.restaurantcompose.ui.restaurant.detail
 
+import android.R.attr.onClick
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -50,7 +51,8 @@ import androidx.compose.ui.unit.dp
 import coil.compose.SubcomposeAsyncImage
 import com.example.restaurantcompose.data.repository.MenuItem
 import com.example.restaurantcompose.data.repository.PriceSort
-import com.example.restaurantcompose.ui.auth.restaurant.list.AnimatedListItem
+import com.example.restaurantcompose.ui.components.CartIconButton
+import com.example.restaurantcompose.ui.restaurant.list.AnimatedListItem
 import com.example.restaurantcompose.ui.theme.AppSurface
 import com.example.restaurantcompose.ui.theme.AppSurfaceHigh
 import com.example.restaurantcompose.ui.theme.Green
@@ -64,6 +66,8 @@ import kotlin.collections.listOf
 @Composable
 fun RestaurantMenuScreen(
     onBack: () -> Unit,
+    onItemClick: (restaurantId: Int, itemId: Int) -> Unit,
+    onCartClick: () -> Unit,
     viewModel: RestaurantMenuViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsState()
@@ -102,6 +106,9 @@ fun RestaurantMenuScreen(
                         )
                     }
                 }
+                Spacer(modifier = Modifier.weight(1f))
+
+                CartIconButton(onClick = onCartClick)
             }
 
             if (uiState.restaurantType.isNotBlank()) {
@@ -147,7 +154,7 @@ fun RestaurantMenuScreen(
                         ) {
                             itemsIndexed(uiState.menu, key = { _, item -> item.id }) { index, item ->
                                 AnimatedListItem(index = index) {
-                                    MenuItemCard(item)
+                                    MenuItemCard(item, onClick = { onItemClick(uiState.restaurantId, item.id) })
                                 }
                             }
                         }
@@ -176,12 +183,13 @@ private fun SortPill(label: String, selected: Boolean, onClick: () -> Unit) {
 }
 
 @Composable
-private fun MenuItemCard(item: MenuItem) {
+private fun MenuItemCard(item: MenuItem , onClick: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(18.dp))
             .background(AppSurface)
+            .clickable(onClick = onClick)
             .padding(12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {

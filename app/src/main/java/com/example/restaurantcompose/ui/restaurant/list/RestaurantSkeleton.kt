@@ -1,4 +1,4 @@
-package com.example.restaurantcompose.ui.auth.restaurant.list
+package com.example.restaurantcompose.ui.restaurant.list
 
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
@@ -26,6 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.dp
 import com.example.restaurantcompose.ui.theme.AppSurface
 import com.example.restaurantcompose.ui.theme.AppSurfaceHigh
@@ -56,7 +57,7 @@ private fun shimmerBrush(): Brush {
 }
 
 @Composable
-private fun ShimmerBlock(modifier: Modifier = Modifier, shape: androidx.compose.ui.graphics.Shape = RoundedCornerShape(8.dp)) {
+private fun ShimmerBlock(modifier: Modifier = Modifier, shape: Shape = RoundedCornerShape(8.dp)) {
     Box(
         modifier = modifier
             .clip(shape)

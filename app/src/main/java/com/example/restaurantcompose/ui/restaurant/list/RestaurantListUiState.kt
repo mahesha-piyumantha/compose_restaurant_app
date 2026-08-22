@@ -1,4 +1,4 @@
-package com.example.restaurantcompose.ui.auth.restaurant.list
+package com.example.restaurantcompose.ui.restaurant.list
 
 import com.example.restaurantcompose.data.repository.Restaurant
 

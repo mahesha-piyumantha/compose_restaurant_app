@@ -1,8 +1,9 @@
-package com.example.restaurantcompose.ui.auth.restaurant.list
+package com.example.restaurantcompose.ui.restaurant.list
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.restaurantcompose.data.repository.AuthRepository
+import com.example.restaurantcompose.data.repository.Restaurant
 import com.example.restaurantcompose.data.repository.RestaurantRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -30,7 +31,7 @@ class RestaurantListViewModel @Inject constructor(
     private val _logoutState = MutableStateFlow(LogoutState())
     val logoutState: StateFlow<LogoutState> = _logoutState
 
-    private var allRestaurants: List<com.example.restaurantcompose.data.repository.Restaurant> = emptyList()
+    private var allRestaurants: List<Restaurant> = emptyList()
 
     init {
         loadRestaurants()

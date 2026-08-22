@@ -1,7 +1,8 @@
-package com.example.restaurantcompose.ui.auth.restaurant.list
+package com.example.restaurantcompose.ui.restaurant.list
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.offset
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -34,7 +35,7 @@ fun AnimatedListItem(index: Int, content: @Composable () -> Unit) {
         label = "itemOffset"
     )
 
-    androidx.compose.foundation.layout.Box(
+    Box(
         modifier = Modifier
             .alpha(alpha)
             .offset(y = offsetY.dp)

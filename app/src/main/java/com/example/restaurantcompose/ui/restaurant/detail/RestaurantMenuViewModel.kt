@@ -1,4 +1,4 @@
-package com.example.restaurantcompose.ui.auth.restaurant.detail
+package com.example.restaurantcompose.ui.restaurant.detail
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
